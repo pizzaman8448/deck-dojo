@@ -1,6 +1,6 @@
 /* Zorgt dat Deck-dojo zonder internet werkt.
    Pas je iets aan in de app? Verhoog dan VERSIE, anders blijven toestellen de oude versie tonen. */
-const VERSIE='2026-12-28.2';
+const VERSIE='2026-12-28.3';
 const APP='deck-dojo-app-'+VERSIE,BEELD='deck-dojo-beelden';
 const BESTANDEN=["./", "css/stijl.css", "data/alle.json", "data/combos.json", "data/kaarten.json", "data/puzzels.json", "data/scripts-alle.json", "decks.json", "fonts/alegreya-sans-400.woff2", "fonts/alegreya-sans-500.woff2", "fonts/alegreya-sans-700.woff2", "fonts/grenze.woff2", "iconen/apple-touch-icon.png", "iconen/favicon-48.png", "iconen/icon-192.png", "iconen/icon-512.png", "iconen/icon-maskable-512.png", "iconen/icoon.svg", "js/app.js", "js/claude.js", "js/motor.js", "js/solo.js", "js/thema.js", "manifest.webmanifest"];
 
