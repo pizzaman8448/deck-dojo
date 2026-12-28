@@ -1,0 +1,1 @@
+try{const i=JSON.parse(localStorage.getItem("dojoinst")||"{}");if(/^(vlakte|eiland|moeras|berg|woud)$/.test(i.thema))document.documentElement.dataset.th=i.thema}catch(e){}

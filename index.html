@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://cards.scryfall.io https://api.scryfall.com; font-src 'self'; connect-src 'self' https://api.anthropic.com https://api.scryfall.com https://cards.scryfall.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Deck-dojo</title>
+<meta name="description" content="Oefen Magic: The Gathering met je eigen Commander-decks, ook zonder internet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/stijl.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconen/favicon-48.png" sizes="48x48">
+<link rel="icon" href="iconen/icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconen/apple-touch-icon.png">
+<meta name="theme-color" content="#2a0a17">
+<meta name="apple-mobile-web-app-title" content="Deck-dojo">
+<meta name="referrer" content="no-referrer">
+</head><body><script src="js/thema.js"></script>
+
+<main id="thuis" class="wrap">
+<div class="kopt"><div><h1>Deck-dojo<span class="beta">Beta</span></h1><p style="color:var(--zacht);font-size:18px">Leer je eigen decks kennen.</p></div><button class="tand" id="b-inst" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.16 4.32L10.45 1.72L13.55 1.72L13.84 4.32L16.13 5.27L18.17 3.63L20.37 5.83L18.73 7.87L19.68 10.16L22.28 10.45L22.28 13.55L19.68 13.84L18.73 16.13L20.37 18.17L18.17 20.37L16.13 18.73L13.84 19.68L13.55 22.28L10.45 22.28L10.16 19.68L7.87 18.73L5.83 20.37L3.63 18.17L5.27 16.13L4.32 13.84L1.72 13.55L1.72 10.45L4.32 10.16L5.27 7.87L3.63 5.83L5.83 3.63L7.87 5.27ZM12 8.7a3.3 3.3 0 100 6.600 3.300 3.300 0 000-6.600Z"/></svg></button></div>
+<div class="tabs" role="tablist"><button role="tab" id="t-spelen" aria-selected="true">Spelen</button><button role="tab" id="t-levels" aria-selected="false">Levels</button><button role="tab" id="t-check" aria-selected="false">Check</button><button role="tab" id="t-regels" aria-selected="false">Regels</button></div>
+<section id="p-spelen" style="display:grid;gap:18px"><button class="k a" id="verderd" hidden></button><button class="k a" id="verder" hidden></button><div id="offk" class="bord offk" hidden></div><h2>Kies een deck</h2><div class="dozen" id="dozen"></div><div id="dozen2" style="display:grid;gap:20px"></div><div class="kn2"><button class="k" id="nieuwdeck">Deck toevoegen</button><button class="k" id="b-hulp">Hoe werkt dit?</button><button class="k" id="b-meld">Werkt iets niet?</button><button class="k" id="b-ik">Kies je naam</button></div><p class="zc">Deck-dojo is een beta. Zie je een fout, tik dan op Werkt iets niet? en stuur ze door.</p></section>
+<section id="p-levels" hidden style="display:grid;gap:18px"><div id="wlijst" class="wblok"><p id="wtot"></p><div id="wdag" class="dag"></div><div id="wer" class="wers"></div><button class="k" id="b-hand">Oefen je starthanden</button></div><div id="wpad" class="wblok" hidden><button class="bk" id="wterug">‹ Alle werelden</button><div id="elfpad" class="wblok" hidden><p id="tot"></p><div class="pad" id="pad"></div><h2>Comboboek</h2><div class="boek" id="boek"></div></div><div id="wpad2" class="wblok"><div id="wkop" class="wkop"></div><div class="pad" id="pad2"></div><div id="wboek" class="wblok"></div></div></div></section>
+<section id="p-check" hidden style="display:grid;gap:18px"><label for="ckd" class="sr">Kies een deck</label><select id="ckd"></select><div id="ckinh" style="display:grid;gap:20px"></div></section>
+<section id="p-regels" hidden style="display:grid;gap:16px">
+<div class="tabs" role="radiogroup" aria-label="Soort vraag"><button id="m-regel" aria-selected="true">Regelvraag</button><button id="m-tip" aria-selected="false">Beste zet</button></div>
+<label for="vraag" id="vlabel" style="font-weight:700">Wat wil je weten?</label>
+<textarea id="vraag" rows="4" placeholder="Bijvoorbeeld: mag ik Lathril activeren met elfen die net binnenkwamen?"></textarea>
+<div class="fotos" id="fotos"></div>
+<div class="kn2"><label class="k fk" id="fotoknop">Foto toevoegen<input type="file" id="foto" accept="image/*" multiple></label><button class="k a" id="vragen">Vraag het</button></div>
+<p id="vstatus" role="status" style="color:var(--zacht)"></p>
+<div id="antw" class="antw" hidden></div>
+<h2>Zoek in de officiële regels</h2>
+<div id="laadboek" class="bord"></div>
+<label for="rz" class="sr">Zoekterm of regelnummer</label><input type="search" id="rz" placeholder="Bijvoorbeeld trample, stapel of 702.19">
+<div id="rres" class="rres"></div>
+</section>
+<p id="laad" role="status"></p>
+</main>
+
+<section id="spel" class="spel" hidden>
+<div class="boven" id="boven"></div><div class="mat" id="mat"></div><div class="pool" id="pool" hidden></div><div class="hand" id="hand"></div>
+<div class="bar"><button class="k" id="b-stop">Menu</button><button class="k" id="b-undo">Terug</button><button class="k" id="b-meer">Acties</button><button class="k a" id="b-beurt">Volgende beurt</button></div>
+</section>
+<section id="puz" class="spel" hidden>
+<div class="boven" id="p-boven"></div><div class="mat" id="p-mat"></div><div class="pool" id="p-pool" hidden></div><div class="hand" id="p-hand"></div>
+<div class="bar" id="p-bar" style="grid-template-columns:repeat(3,1fr) 1.2fr 1.4fr"><button class="k" id="pb-stop">Levels</button><button class="k" id="pb-terug">Terug</button><button class="k" id="pb-hint">Hint</button><button class="k" id="pb-val">Val aan</button><button class="k a" id="pb-einde">Einde beurt</button></div>
+</section>
+<section id="duel" class="spel" hidden>
+<div class="tafel" id="d-mat"></div><div class="pool" id="d-pool" hidden></div>
+<div class="vraagb" id="d-vraag" role="status" hidden></div>
+<div class="bar" id="d-bar"><button class="k" id="db-menu">Menu</button><button class="k" id="db-terug">Terug</button><button class="k lamp" id="db-hint" aria-label="Hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></button><button class="k" id="db-val">Val aan</button><button class="k a" id="db-einde">Einde beurt</button></div>
+<div class="waaier" id="d-hand"></div>
+<svg id="d-lijn" aria-hidden="true"></svg>
+<aside id="d-zij" hidden aria-label="Verslag"><div id="zij-k"><p class="zc">Wijs een kaart aan om ze hier te lezen.</p></div><h3>Verslag</h3><div id="zij-l"></div></aside>
+</section>
+<div id="d-combo" hidden role="status"></div><div id="d-beurt" hidden role="status"></div><div id="d-show" hidden></div><div id="d-tik" role="status" hidden></div><div id="kijk" hidden aria-hidden="true"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<div id="zoom" popover="manual" hidden></div>
+<dialog id="inst" aria-labelledby="insth"><div class="insk"><h2 id="insth">Instellingen</h2><button class="k a" data-dicht>Klaar</button></div><div id="instb" class="insb"></div></dialog>
+
+<dialog id="dlg" aria-label="Kaart of acties"><div class="sh" id="sh"></div></dialog>
+
+<main id="les" class="wrap" hidden></main>
+<main id="dek" class="wrap" hidden></main>
+
+<script src="js/solo.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/claude.js"></script>
+<script src="js/app.js"></script>
+</body></html>

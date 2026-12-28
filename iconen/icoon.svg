@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Deck-dojo">
+<defs><radialGradient id="grond" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#7a1d42"/><stop offset="1" stop-color="#3a0c1e"/></radialGradient></defs>
+<rect width="1024" height="1024" rx="0" fill="url(#grond)"/>
+<g transform="translate(512 512) scale(1.1) translate(-512 -536)">
+ <g id="kaarten">
+  <path d="M358,258H666A50,50 0 0 1 716,308V708A50,50 0 0 1 666,758H358A50,50 0 0 1 308,708V308A50,50 0 0 1 358,258Z" fill="#c4263a" transform="rotate(-14 512 730)"/>
+  <path d="M358,258H666A50,50 0 0 1 716,308V708A50,50 0 0 1 666,758H358A50,50 0 0 1 308,708V308A50,50 0 0 1 358,258Z" fill="#4a1229" stroke="#4a1229" stroke-width="34" stroke-linejoin="round" transform="rotate(14 512 730)"/>
+  <path d="M358,258H666A50,50 0 0 1 716,308V708A50,50 0 0 1 666,758H358A50,50 0 0 1 308,708V308A50,50 0 0 1 358,258Z" fill="#fff5f7" transform="rotate(14 512 730)"/>
+  <path d="M358,222H666A50,50 0 0 1 716,272V744A50,50 0 0 1 666,794H358A50,50 0 0 1 308,744V272A50,50 0 0 1 358,222Z" fill="#4a1229" stroke="#4a1229" stroke-width="34" stroke-linejoin="round"/>
+  <path d="M358,222H666A50,50 0 0 1 716,272V744A50,50 0 0 1 666,794H358A50,50 0 0 1 308,744V272A50,50 0 0 1 358,222Z" fill="#ffd449"/>
+ </g>
+ <path id="zon" d="M364,590A148,148 0 0 1 660,590Z" fill="#c4263a"/>
+ <g id="band">
+  <path d="M-41,0L41,0L47,250L-47,244Z" fill="#ffd449" stroke="#ffd449" stroke-width="28" stroke-linejoin="round" transform="translate(498 622) rotate(37)"/>
+  <path d="M-41,0L41,0L47,250L-47,244Z" fill="#12030a" transform="translate(498 622) rotate(37)"/>
+  <path d="M-41,0L41,0L47,266L-47,260Z" fill="#ffd449" stroke="#ffd449" stroke-width="28" stroke-linejoin="round" transform="translate(532 622) rotate(-34)"/>
+  <path d="M-41,0L41,0L47,266L-47,260Z" fill="#2a0a17" transform="translate(532 622) rotate(-34)"/>
+  <rect x="-47" y="210" width="94" height="19" fill="#ffd449" transform="translate(532 622) rotate(-34)"/>
+  <rect x="-47" y="172" width="94" height="19" fill="#ffd449" transform="translate(532 622) rotate(-34)"/>
+  <path d="M288,552Q512,578 736,552L736,650Q512,676 288,650Z" fill="#ffd449" stroke="#ffd449" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M288,552Q512,578 736,552L736,650Q512,676 288,650Z" fill="#2a0a17"/>
+  <path d="M288,601Q512,627 736,601" fill="none" stroke="#7a2b47" stroke-width="9"/>
+  <path d="M446,542Q512,528 580,544Q600,550 598,570L590,662Q588,684 566,686Q512,694 460,686Q438,682 436,662L426,568Q426,546 446,542Z" fill="#ffd449" stroke="#ffd449" stroke-width="28" stroke-linejoin="round" transform="rotate(-7 512 614)"/>
+  <path d="M446,542Q512,528 580,544Q600,550 598,570L590,662Q588,684 566,686Q512,694 460,686Q438,682 436,662L426,568Q426,546 446,542Z" fill="#2a0a17" transform="rotate(-7 512 614)"/>
+  <path d="M448,574Q522,594 576,652" fill="none" stroke="#7a2b47" stroke-width="9" stroke-linecap="round" transform="rotate(-7 512 614)"/>
+ </g>
+</g>
+</svg>
